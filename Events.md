@@ -1,15 +1,13 @@
 Angelia provides an event API to let you react to your surrounding and whatever is happening. You simply create an event listener for an event of your choice and Angelia will automatically notify your listener when the event happens.
 
 For example this eventhandler will print out any chat messages you receive to STDOUT.:
-```
-public class ExampleHandler implements AngeliaListener {
+```public class ExampleHandler implements AngeliaListener {
 
 	@AngeliaEventHandler
 	public void handleChat(ChatMessageReceivedEvent e) {
 		System.out.println(e.getMessage());
 	}
-}
-```
+}```
 
 When creating an event listener, the class containing the event handling method must implement [AngeliaListener](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/event/AngeliaListener.java). Additionally the listener method must be annotated with `@AngeliaEventHandler`. To start listening with an instance of an AngeliaListener you have to register it in an EventHandler. Each EventHandler is bound to an instance of a server connection and will handle events created by this connection. So to register you listener, you'd usually do something like:
 
