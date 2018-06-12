@@ -1,4 +1,4 @@
-Angelia offers a botting API, which lets you develop complex bots to achieve levels of automations that are impossible with applications like MacroMod. Player created bots are served in the form of .jar files, which should reside in a folder called `/plugins` relative to the execution path.
+Angelia offers a botting API, which lets you develop complex bots to achieve levels of automations that are impossible with applications like MacroMod. 
 
 # How do I make a bot?
 
