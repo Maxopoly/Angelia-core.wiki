@@ -22,4 +22,4 @@ The same way you can also unregister a listener to keep it from receiving furthe
 
 For more information on how this works look at the implementation [here](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/event/EventBroadcaster.java)
 
-For a full list of currently supported events see [here](https://github.com/Maxopoly/Angelia-core/tree/master/src/main/java/com/github/maxopoly/angeliacore/event/events). If you need an event that currently does not exist, feel free to make a pull request.
+For a full list of currently supported events see [here](https://github.com/Maxopoly/Angelia-core/tree/master/src/main/java/com/github/maxopoly/angeliacore/event/events). If you need an event that currently does not exist, feel free to make a pull request to add it.
