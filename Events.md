@@ -1,7 +1,8 @@
 Angelia provides an event API to let you react to your surrounding and whatever is happening. You simply create an event listener for an event of your choice and Angelia will automatically notify your listener when the event happens.
 
 For example this eventhandler will print out any chat messages you receive to STDOUT.:
-```public class ExampleHandler implements AngeliaListener {
+```
+public class ExampleHandler implements AngeliaListener {
 
 	@AngeliaEventHandler
 	public void handleChat(ChatMessageReceivedEvent e) {
