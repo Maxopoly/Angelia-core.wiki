@@ -10,8 +10,6 @@ public class ExampleHandler implements AngeliaListener {
 }
 ```
 
-T 
-
 When creating an event listener, the class containing the event handling method must implement [AngeliaListener](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/event/AngeliaListener.java). Additionally the listener method must be annotated with `@AngeliaEventHandler`. To start listening with an instance of an AngeliaListener you have to register it in an EventHandler. Each EventHandler is bound to an instance of a server connection and will handle events created by this connection. So to register you listener, you'd usually do something like:
 
 `serverConnection.getEventHandler().registerListener(listenerInstance);`
