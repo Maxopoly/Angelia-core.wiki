@@ -17,11 +17,12 @@ For information on what the individual methods do and when they are called, see 
 
 You'll likely want to use [Maven](https://maven.apache.org/) to automate dependencies and the build process, an example dummy plugin doing so can be found [here](https://github.com/maxopoly/angelia-plugin-dummy). Feel free to copy from this dummy. If you have no idea what Maven is, a modern IDE can likely automate the build process entirely for you. The end result should be a jar of your plugin.
 
-## How do I get my bot into a running Angelia instance?
 
-Bots are provided in the form of separate jars. These jars should reside in a folder called `/plugins` relative to the execution path. A single jar may contain multiple bots. 
+## Loading a plugin
+
+Plugins are provided in the form of separate jars. These jars should reside in a folder called `/plugins` relative to the execution path. A single jar may contain multiple plugins. Plugins are automatically loaded by Angelia upon startup.
 
 
-## How do I run my bot?
+## Starting a plugin
 
 This depends on the execution wrapper you are using. If you are using Angelia-cmd, you'll want to run `runplugin pluginName`.
