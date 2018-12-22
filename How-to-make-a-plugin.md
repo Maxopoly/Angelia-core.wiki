@@ -1,8 +1,8 @@
-Angelia offers a botting API, which lets you develop complex bots to achieve levels of automations that are impossible with applications like MacroMod. 
+Angelia offers a botting API, which lets you develop complex plugins to achieve levels of automations that are impossible with applications like MacroMod. 
 
-## Coding a bot
+## Coding a plugin
 
-A bot is a java class (from here on referred to as plugin), which extends [AngeliaPlugin](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/plugin/AngeliaPlugin.java) and has the [AngeliaLoad](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/plugin/AngeliaLoad.java) annotation. [Here](https://github.com/Maxopoly/Angelia-plugin-dummy/blob/master/src/main/java/com/github/maxopoly/angelia_plugin_dummy/ExampleBot.java) is a complete example of what a plugin needs to have.
+A plugin is a java class, which extends [AngeliaPlugin](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/plugin/AngeliaPlugin.java) and has the [AngeliaLoad](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/plugin/AngeliaLoad.java) annotation. [Here](https://github.com/Maxopoly/Angelia-plugin-dummy/blob/master/src/main/java/com/github/maxopoly/angelia_plugin_dummy/ExampleBot.java) is a complete example of what a plugin needs to have.
 
 You must specify both a unique name and a version for your plugin in the annotation. Optionally you may also specify a description, like this: `@AngeliaLoad(name = "ExampleBot", version = "1.0", description = "Does absolutely nothing!")`
 
