@@ -61,4 +61,15 @@ If a value is not supplied at startup or found in the config, it will be left at
 @ParameterLoad(isRequired=true)
 private int x;
 ```
-If no value for x were to be given, startup would be cancelled and an error explaining that x is missing would be thrown.
+If no value for x were to be given now, startup would be cancelled and an error explaining that x is missing would be thrown.
+
+You can also allow loading an argument from either the config or startup parameters by specifying a [LoadPolicy](https://maxopoly.github.io/Angelia-core/com/github/maxopoly/angeliacore/plugin/parameter/LoadPolicy.html)
+
+For example you can have a startup argument and a fallback value in a config:
+
+```
+@ParameterLoad(configId="general.thing.z", policy=LoadPolicy.PRIORIZE_INPUT)
+private int z;
+```
+
+In this case, if a startup parameter `z` is given, it will be used. If not, the config path will be used and if it doesn't exist either, the value will not be initialized. PRIORIZE_INPUT is the default policy used for parameter if not overriden.
