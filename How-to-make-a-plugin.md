@@ -26,3 +26,13 @@ Plugins are provided in the form of separate jars. These jars should reside in a
 ## Starting a plugin
 
 This depends on the execution wrapper you are using. If you are using Angelia-cmd, you'll want to run `runplugin pluginName`.
+
+
+## Supplying startup arguments to a plugin
+
+Assuming you are using angelia-cmd you can add arguments with this syntax:
+`runplugin examplebot x=5 z=3 location="0 64 0"`
+
+Quotation marks `"` can be used to quote and include spaces or a back slash `\` can be used to escape, for example:
+`runplugin examplebot x=5 z=3 location=0\ 64\ 0`
+`runplugin examplebot quoteString="\"quoted text even including a backslash \\ in it\""
