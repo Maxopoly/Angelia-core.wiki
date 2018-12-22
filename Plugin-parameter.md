@@ -25,6 +25,8 @@ private Location center;
 
 Could be initialized with the startup command `runplugin examplebot x=24 z=18 usePower=false center="0 64 0"`
 
+For more detail on usage of startup parameter see [here](https://github.com/Maxopoly/Angelia-core/wiki/How-to-make-a-plugin#supplying-startup-arguments-to-a-plugin)
+
 Alternatively to using the variable name as identifier, you can also explicitly specify an identifier to use instead:
 
 ```
