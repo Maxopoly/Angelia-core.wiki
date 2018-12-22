@@ -1,15 +1,25 @@
 Angelia offers a botting API, which lets you develop complex bots to achieve levels of automations that are impossible with applications like MacroMod. 
 
-## How do I make a bot?
+## Coding a bot
 
-First of all Bots are java classes, which extend [AngeliaPlugin](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/plugin/AngeliaPlugin.java). For information on what the individual methods do and when they are called, see the javadoc of AngeliaPlugin. You'll likely want to use [Maven](https://maven.apache.org/) to automate dependencies and the build process, an example dummy plugin doing so can be found [here](https://github.com/maxopoly/angelia-plugin-dummy). Feel free to copy from this dummy.
+A bot is a java class (from here on referred to as plugin), which extends [AngeliaPlugin](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/plugin/AngeliaPlugin.java) and has the [AngeliaLoad](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/plugin/AngeliaLoad.java) annotation. [Here](https://github.com/Maxopoly/Angelia-plugin-dummy/blob/master/src/main/java/com/github/maxopoly/angelia_plugin_dummy/ExampleBot.java) is a complete example of what a plugin needs to have.
 
+You must specify both a unique name and a version for your plugin in the annotation. Optionally you may also specify a description, like this: `@AngeliaLoad(name = "ExampleBot", version = "1.0", description = "Does absolutely nothing!")`
+
+Your plugin class may not have a constructor, instead any setup should be done in the overriden `start()` method
+
+See also the Javadoc of [AngeliaPlugin](https://maxopoly.github.io/Angelia-core/com/github/maxopoly/angeliacore/plugin/AngeliaPlugin.html) for more information
+
+For information on what the individual methods do and when they are called, see the javadoc of AngeliaPlugin. You'll likely want to use [Maven](https://maven.apache.org/) to automate dependencies and the build process, an example dummy plugin doing so can be found [here](https://github.com/maxopoly/angelia-plugin-dummy). Feel free to copy from this dummy.
+
+
+## Building a plugin
+
+You'll likely want to use [Maven](https://maven.apache.org/) to automate dependencies and the build process, an example dummy plugin doing so can be found [here](https://github.com/maxopoly/angelia-plugin-dummy). Feel free to copy from this dummy. If you have no idea what Maven is, a modern IDE can likely automate the build process entirely for you. The end result should be a jar of your plugin.
 
 ## How do I get my bot into a running Angelia instance?
 
-Bots are provided to the Angelia JVM in the form of separate jars. These jars should reside in a folder called `/plugins` relative to the execution path. Plugins jars are loaded using [Javas ServiceLoader API](https://docs.oracle.com/javase/7/docs/api/java/util/ServiceLoader.html). This means you will need to create a META-INF entry for each of your bot classes, the easiest way to do so is using [Kohsukes metainf-services](https://github.com/kohsuke/metainf-services). Add it as dependency and then all you have to do is adding `@MetaInfServices(AngeliaPlugin.class)` as annotation before your bot class. Plugins are automatically loaded by Angelia on startup and can be reloaded dynamically. A single jar may contain multiple bots. 
-
-If you did not understand this section, just copy what is done in the [plugin-dummy](https://github.com/maxopoly/angelia-plugin-dummy).
+Bots are provided in the form of separate jars. These jars should reside in a folder called `/plugins` relative to the execution path. A single jar may contain multiple bots. 
 
 
 ## How do I run my bot?
