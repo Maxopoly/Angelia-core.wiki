@@ -1,6 +1,6 @@
 Angelia provides an event API to let you react to your surrounding and whatever is happening. You simply create an event listener for an event of your choice and Angelia will automatically notify your listener when the event happens.
 
-For example this eventhandler will print out any chat messages you receive to STDOUT.:
+For example this eventhandler will print out any chat messages you receive:
 ```
 public class ExampleHandler implements AngeliaListener {
 
@@ -11,15 +11,29 @@ public class ExampleHandler implements AngeliaListener {
 }
 ```
 
-When creating an event listener, the class containing the event handling method must implement [AngeliaListener](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/event/AngeliaListener.java). Additionally the listener method must be annotated with `@AngeliaEventHandler`. To start listening with an instance of an AngeliaListener you have to register it in an EventHandler. Each EventHandler is bound to an instance of a server connection and will handle events created by this connection. So to register you listener, you'd usually do something like:
+When creating an event listener, the class containing the event handling method must implement [AngeliaListener](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/event/AngeliaListener.java). The listener method must be annotated with `@AngeliaEventHandler`. Additionally to start listening you have to register the event listener. A complete example would be:
 
-`serverConnection.getEventHandler().registerListener(listenerInstance);`
+```
+public class ExampleHandler implements AngeliaListener {
 
-The same way you can also unregister a listener to keep it from receiving further broadcasts:
+	public ExampleHandler(ServerConnection connection) {
+		connection.getEventHandler().registerListener(this);
+	}
+
+	@AngeliaEventHandler
+	public void handleChat(ChatMessageReceivedEvent e) {
+		System.out.println(e.getMessage());
+	}
+}
+```
+
+You can also unregister a listener to keep it from receiving further broadcasts, for example
+
+```
+	public void stopListening(ServerConnection connection) {
+		connection.getEventHandler().unregisterListener(this);
+	}
+```
 
 
-`serverConnection.getEventHandler().unregisterListener(listenerInstance);`
-
-For more information on how this works look at the implementation [here](https://github.com/Maxopoly/Angelia-core/blob/master/src/main/java/com/github/maxopoly/angeliacore/event/EventBroadcaster.java)
-
-For a full list of currently supported events see [here](https://github.com/Maxopoly/Angelia-core/tree/master/src/main/java/com/github/maxopoly/angeliacore/event/events). If you need an event that currently does not exist, feel free to make a pull request to add it.
+For a full list of currently supported events see [here](https://github.com/Maxopoly/Angelia-core/tree/master/src/main/java/com/github/maxopoly/angeliacore/event/events) or [here](https://maxopoly.github.io/Angelia-core/com/github/maxopoly/angeliacore/event/events/AngeliaEvent.html). If you need an event that currently does not exist, feel free to make a pull request or bother me to add it.
