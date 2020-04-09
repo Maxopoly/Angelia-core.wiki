@@ -15,7 +15,7 @@ For information on what the individual methods do and when they are called, see 
 
 ## Building a plugin
 
-You'll likely want to use [Maven](https://maven.apache.org/) to automate dependencies and the build process, an example dummy plugin doing so can be found [here](https://github.com/maxopoly/angelia-plugin-dummy). Feel free to copy from this dummy. If you have no idea what Maven is, a modern IDE can likely automate the build process entirely for you. The end result should be a jar of your plugin.
+You'll likely want to use [Maven](https://maven.apache.org/) to automate dependencies and the build process, an example dummy plugin doing so can be found [here](https://github.com/maxopoly/angelia-plugin-dummy). Feel free to copy from this dummy, you can build it using `mvn clean package`. If you have no idea what Maven is, a modern IDE can likely automate the build process entirely for you, just google for an appropriate guide. The end result should be a jar of your plugin.
 
 
 ## Loading a plugin
